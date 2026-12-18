@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오 - 백엔드 개발자</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-mark">{ }</span>
+                <span class="logo-text">Dev</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#intro" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 소개 섹션 -->
+    <section id="intro" class="intro-section">
+        <div class="intro-background"></div>
+        <div class="intro-container">
+            <div class="intro-content">
+                <span class="intro-badge">Backend Developer</span>
+                <h1 class="intro-title">데이터의 일관성을<br>지키는 개발자</h1>
+                <p class="intro-description">
+                    복잡한 데이터 흐름 속에서도 무결성을 보장하고,<br>
+                    성능 최적화로 더 빠르고 나은 경험을 만듭니다.
+                </p>
+                <button class="cta-button" onclick="scrollToProjects()">
+                    <span>프로젝트 살펴보기</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 8.5L10 11.5L13 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="intro-visual">
+                <div class="code-block">
+                    <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">solve</span>() {</div>
+                    <div class="code-line indent1"><span class="code-keyword">while</span> (problem) {</div>
+                    <div class="code-line indent2"><span class="code-keyword">analyze</span> → <span class="code-keyword">optimize</span></div>
+                    <div class="code-line indent1">}</div>
+                    <div class="code-line">}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About 섹션 -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>핵심 역량</h3>
+                    <p>동시성 제어, 데이터 무결성, 성능 최적화</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🛠️</div>
+                    <h3>주요 기술</h3>
+                    <p>Java/Spring, MySQL, Redis, JPA</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">💡</div>
+                    <h3>문제 해결</h3>
+                    <p>복잡한 상황을 단순한 솔루션으로</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">📈</div>
+                    <h3>성과 중심</h3>
+                    <p>수치로 증명하는 개선사항</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="projects-section">
+        <div class="projects-container">
+            <div class="section-header">
+                <h2 class="section-title">Projects</h2>
+                <p class="section-subtitle">문제를 분석하고 해결한 프로젝트들</p>
+            </div>
+
+            <!-- 프로젝트 1: 선착순 쿠폰 발급 시스템 -->
+            <div class="project-card">
+                <div class="project-index">01</div>
+                <div class="project-header">
+                    <h3 class="project-title">선착순 쿠폰 발급 시스템</h3>
+                    <p class="project-platform">이커머스 플랫폼</p>
+                </div>
+
+                <div class="project-grid">
+                    <div class="problem-box">
+                        <div class="box-title">🔴 문제</div>
+                        <ul class="problem-list">
+                            <li>정해진 수량을 초과한 쿠폰 발급</li>
+                            <li>느린 응답 속도 (Race Condition)</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <div class="box-title">✅ 해결</div>
+                        <ul class="solution-list">
+                            <li>비관적 락(Pessimistic Lock)</li>
+                            <li>Redis 캐싱 도입</li>
+                        </ul>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="box-title">📊 결과</div>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="metric-value">100%</span>
+                                <span class="metric-label">데이터 무결성</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">70%</span>
+                                <span class="metric-label">응답 시간 개선</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">Spring</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">Redis</span>
+                </div>
+            </div>
+
+            <!-- 프로젝트 2: 대시보드 개선 -->
+            <div class="project-card">
+                <div class="project-index">02</div>
+                <div class="project-header">
+                    <h3 class="project-title">대시보드 매출 집계 시스템</h3>
+                    <p class="project-platform">이커머스 플랫폼</p>
+                </div>
+
+                <div class="project-grid">
+                    <div class="problem-box">
+                        <div class="box-title">🔴 문제</div>
+                        <ul class="problem-list">
+                            <li>수동 집계로 인한 비효율</li>
+                            <li>중복 SQL 쿼리</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <div class="box-title">✅ 해결</div>
+                        <ul class="solution-list">
+                            <li>Spring Batch 도입</li>
+                            <li>커서 & 페이징 최적화</li>
+                        </ul>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="box-title">📊 결과</div>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="metric-value">80%</span>
+                                <span class="metric-label">시간 단축</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">3배</span>
+                                <span class="metric-label">처리량 증대</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-tags">
+                    <span class="tag">Spring Batch</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">성능 최적화</span>
+                </div>
+            </div>
+
+            <!-- 프로젝트 3: 커뮤니티 환경 -->
+            <div class="project-card">
+                <div class="project-index">03</div>
+                <div class="project-header">
+                    <h3 class="project-title">커뮤니티 N+1 쿼리 해결</h3>
+                    <p class="project-platform">이커머스 플랫폼</p>
+                </div>
+
+                <div class="project-grid">
+                    <div class="problem-box">
+                        <div class="box-title">🔴 문제</div>
+                        <ul class="problem-list">
+                            <li>게시물당 2번의 쿼리 실행</li>
+                            <li>DB 부하 증가</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <div class="box-title">✅ 해결</div>
+                        <ul class="solution-list">
+                            <li>IN 배치 쿼리 도입</li>
+                            <li>적절한 로딩 전략 선택</li>
+                        </ul>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="box-title">📊 결과</div>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="metric-value">75%</span>
+                                <span class="metric-label">쿼리 감소</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">60%</span>
+                                <span class="metric-label">DB 부하 감소</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-tags">
+                    <span class="tag">JPA</span>
+                    <span class="tag">쿼리 최적화</span>
+                    <span class="tag">MySQL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="section-subtitle">함께 성장할 기회를 찾고 있습니다</p>
+
+            <div class="contact-info">
+                <a href="mailto:danial2569@gmail.com" class="contact-link">
+                    <span class="contact-icon">✉️</span>
+                    <span>danial2569@gmail.com</span>
+                </a>
+                <a href="https://github.com" class="contact-link" target="_blank">
+                    <span class="contact-icon">🔗</span>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <p>© 2026 Backend Developer. Crafted with passion.</p>
+    </footer>
+
+    <script>
+        function scrollToProjects() {
+            const projectsSection = document.getElementById('projects');
+            projectsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .about-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
