@@ -66,7 +66,7 @@
                 <div class="about-card">
                     <div class="about-icon">🛠️</div>
                     <h3>주요 기술</h3>
-                    <p>Java/Spring, MySQL, Redis, JPA</p>
+                    <p>Java 21, Spring Boot, PostgreSQL, Redis, Kafka, JPA</p>
                 </div>
                 <div class="about-card">
                     <div class="about-icon">💡</div>
@@ -95,23 +95,25 @@
                 <div class="project-index">01</div>
                 <div class="project-header">
                     <h3 class="project-title">선착순 쿠폰 발급 시스템</h3>
-                    <p class="project-platform">이커머스 플랫폼</p>
+                    <p class="project-platform">대규모 동시 요청 처리 | Home Shopping Backend</p>
                 </div>
 
                 <div class="project-grid">
                     <div class="problem-box">
                         <div class="box-title">🔴 문제</div>
                         <ul class="problem-list">
-                            <li>정해진 수량을 초과한 쿠폰 발급</li>
-                            <li>느린 응답 속도 (Race Condition)</li>
+                            <li>Lost Update: 쿠폰 100장이 300건 모두 성공</li>
+                            <li>DB 커넥션 풀 고갈로 인한 느린 응답</li>
+                            <li>스파이크 트래픽 처리 불가</li>
                         </ul>
                     </div>
 
                     <div class="solution-box">
                         <div class="box-title">✅ 해결</div>
                         <ul class="solution-list">
-                            <li>비관적 락(Pessimistic Lock)</li>
-                            <li>Redis 캐싱 도입</li>
+                            <li>Redis Lua로 기간·중복·수량을 원자 연산으로 판정</li>
+                            <li>Kafka로 DB 저장 비동기화</li>
+                            <li>스파이크 트래픽을 Redis가 먼저 흡수</li>
                         </ul>
                     </div>
 
@@ -131,10 +133,11 @@
                 </div>
 
                 <div class="project-tags">
-                    <span class="tag">Java</span>
-                    <span class="tag">Spring</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">Redis</span>
+                    <span class="tag">Java 21</span>
+                    <span class="tag">Spring Boot</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Redis Lua</span>
+                    <span class="tag">Kafka</span>
                 </div>
             </div>
 
@@ -142,24 +145,26 @@
             <div class="project-card">
                 <div class="project-index">02</div>
                 <div class="project-header">
-                    <h3 class="project-title">대시보드 매출 집계 시스템</h3>
-                    <p class="project-platform">이커머스 플랫폼</p>
+                    <h3 class="project-title">대시보드 매출 집계 배치</h3>
+                    <p class="project-platform">대용량 데이터 처리 | Home Shopping Backend</p>
                 </div>
 
                 <div class="project-grid">
                     <div class="problem-box">
                         <div class="box-title">🔴 문제</div>
                         <ul class="problem-list">
-                            <li>수동 집계로 인한 비효율</li>
-                            <li>중복 SQL 쿼리</li>
+                            <li>주문 1,000만 건 직접 조회 시 24.6초</li>
+                            <li>Writer가 처리 시간의 94% 차지</li>
+                            <li>페이징 방식으로 풀스캔 반복</li>
                         </ul>
                     </div>
 
                     <div class="solution-box">
                         <div class="box-title">✅ 해결</div>
                         <ul class="solution-list">
-                            <li>Spring Batch 도입</li>
-                            <li>커서 & 페이징 최적화</li>
+                            <li>JdbcCursor + 정렬 최적화로 Writer 병목 제거</li>
+                            <li>Partitioning으로 병렬 처리 (gridSize 8)</li>
+                            <li>인덱스 설계 (order_time, member_id 등)</li>
                         </ul>
                     </div>
 
@@ -167,12 +172,12 @@
                         <div class="box-title">📊 결과</div>
                         <div class="metrics">
                             <div class="metric">
-                                <span class="metric-value">80%</span>
-                                <span class="metric-label">시간 단축</span>
+                                <span class="metric-value">24.6s → 5.9s</span>
+                                <span class="metric-label">월 집계 시간</span>
                             </div>
                             <div class="metric">
-                                <span class="metric-value">3배</span>
-                                <span class="metric-label">처리량 증대</span>
+                                <span class="metric-value">4배</span>
+                                <span class="metric-label">처리량 개선</span>
                             </div>
                         </div>
                     </div>
@@ -180,8 +185,9 @@
 
                 <div class="project-tags">
                     <span class="tag">Spring Batch</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">성능 최적화</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">쿼리 튜닝</span>
+                    <span class="tag">Partitioning</span>
                 </div>
             </div>
 
@@ -189,24 +195,26 @@
             <div class="project-card">
                 <div class="project-index">03</div>
                 <div class="project-header">
-                    <h3 class="project-title">커뮤니티 N+1 쿼리 해결</h3>
-                    <p class="project-platform">이커머스 플랫폼</p>
+                    <h3 class="project-title">주문 조회 N+1 쿼리 최적화</h3>
+                    <p class="project-platform">쿼리 성능 최적화 | Home Shopping Backend</p>
                 </div>
 
                 <div class="project-grid">
                     <div class="problem-box">
                         <div class="box-title">🔴 문제</div>
                         <ul class="problem-list">
-                            <li>게시물당 2번의 쿼리 실행</li>
-                            <li>DB 부하 증가</li>
+                            <li>주문 목록 1회 조회: 쿼리 28,639개</li>
+                            <li>응답 시간 19.3초 (1만 건 데이터)</li>
+                            <li>지연 로딩으로 인한 N+1 문제</li>
                         </ul>
                     </div>
 
                     <div class="solution-box">
                         <div class="box-title">✅ 해결</div>
                         <ul class="solution-list">
-                            <li>IN 배치 쿼리 도입</li>
-                            <li>적절한 로딩 전략 선택</li>
+                            <li>페이징 20건 + batch_fetch_size 100 적용</li>
+                            <li>Fetch Join 대신 IN 배치 쿼리 선택</li>
+                            <li>인덱스로 주문 조회 성능 개선</li>
                         </ul>
                     </div>
 
@@ -214,12 +222,12 @@
                         <div class="box-title">📊 결과</div>
                         <div class="metrics">
                             <div class="metric">
-                                <span class="metric-value">75%</span>
-                                <span class="metric-label">쿼리 감소</span>
+                                <span class="metric-value">28,639 → 4개</span>
+                                <span class="metric-label">쿼리 수</span>
                             </div>
                             <div class="metric">
-                                <span class="metric-value">60%</span>
-                                <span class="metric-label">DB 부하 감소</span>
+                                <span class="metric-value">19.3s → 20ms</span>
+                                <span class="metric-label">응답 시간</span>
                             </div>
                         </div>
                     </div>
@@ -227,8 +235,9 @@
 
                 <div class="project-tags">
                     <span class="tag">JPA</span>
-                    <span class="tag">쿼리 최적화</span>
-                    <span class="tag">MySQL</span>
+                    <span class="tag">Batch Fetch</span>
+                    <span class="tag">쿼리 튜닝</span>
+                    <span class="tag">PostgreSQL</span>
                 </div>
             </div>
         </div>
