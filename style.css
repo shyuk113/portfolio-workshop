@@ -374,6 +374,31 @@ body {
     margin-bottom: 2rem;
 }
 
+.project-image-container {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.05);
+}
+
 .project-title {
     font-size: 1.5rem;
     font-weight: 700;
@@ -577,6 +602,10 @@ body {
 
     .project-grid {
         grid-template-columns: 1fr;
+    }
+
+    .project-image-container {
+        height: 200px;
     }
 
     .contact-info {
